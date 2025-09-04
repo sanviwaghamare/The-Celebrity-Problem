@@ -1,0 +1,44 @@
+class Solution {
+  public:
+    int celebrity(vector<vector<int>>& mat) {
+        // code here
+        stack<int>st;
+        int n=mat.size();
+        
+        for(int i=0;i<n;i++){
+            st.push(i);
+        }
+        
+        while(st.size()>1){
+            int a=st.top();
+            st.pop();
+            
+            int b=st.top();
+            st.pop();
+            
+            if(mat[a][b]==1){
+                st.push(b);
+            }
+            
+            if(mat[a][b]==0){
+                st.push(a);
+            }
+            
+        }
+        
+        
+        int cnd=st.top();
+        
+        for(int i=0;i<n;i++){
+            if(cnd==i){
+                continue;
+            }
+            
+            if(mat[cnd][i]==1|| mat[i][cnd]==0){
+                return -1;
+            }
+        }
+        
+        return cnd;
+    }
+};
